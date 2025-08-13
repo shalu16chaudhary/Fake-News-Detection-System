@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link rel="stylesheet" href="../static/style.css" />
+    <title>Fake News Detector</title>
+    <!-- <style>
+        body {
+            /* background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1350&q=80'); */
+
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-top: 30px;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style> -->
+  </head>
+
+  <body>
+    <div class="header">
+      <div class="headerCon">
+        <div class="logo">
+          <h3>Fake News Detection System</h3>
+        </div>
+        <div class="tabs">
+          <ul>
+            <div class="home">
+              <li><a href="#home">Home</a></li>
+            </div>
+            <div class="about">
+              <li><a href="#about">About</a></li>
+            </div>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mainCon">
+      <div class="predCon">
+        <div class="innerCon" id="home">
+          <div class="homeCon">
+            <div class="headingCon">
+              <h1>📰 Fake News Detector</h1>
+            </div>
+
+            <div class="formCon">
+              <form method="POST">
+                <input
+                  type="text"
+                  name="title"
+                  placeholder="Enter News Headline"
+                  required
+                />
+                <br />
+                <input type="submit" value="CHECK" />
+              </form>
+                    {% if prediction %}
+      <div class="result">{{ prediction }}</div>
+      {% endif %}
+            </div>
+          </div>
+
+          <div class="aboutCon" id="about">
+            <h1>About</h1>
+
+            <section>
+              <h2>1. Introduction</h2>
+              <p>
+                Fake news has become a major threat in the digital age. With the
+                rise of social media and digital platforms, misinformation
+                spreads rapidly, influencing public opinion, politics, health
+                decisions, and more. To mitigate this, a Fake News Detection
+                System is designed to classify news content as either
+                <strong>real</strong> or <strong>fake</strong> using
+                <strong>Natural Language Processing (NLP)</strong> and
+                <strong>Machine Learning (ML)</strong> techniques.
+              </p>
+            </section>
+
+            <section>
+              <h2>2. Problem Statement</h2>
+              <p>
+                Manual detection of fake news is neither scalable nor timely. A
+                computational solution is needed to automatically analyze and
+                detect fake news with high accuracy and efficiency. The
+                challenge lies in analyzing textual content, understanding
+                context, and differentiating between reliable and deceptive
+                information.
+              </p>
+            </section>
+
+            <section>
+              <h2>3. Objective</h2>
+              <p>The main objective is to build a system that can:</p>
+              <ul>
+                <li>Analyze news content (headlines or full articles)</li>
+                <li>Detect if it is fake or real</li>
+                <li>
+                  Provide accurate classification using machine learning models
+                </li>
+                <li>
+                  Present results in a user-friendly interface (web or
+                  command-line)
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+    <div class="footer">
+      <div class="footer-column about">
+        <h3>About</h3>
+        <p>
+          This project uses AI to detect fake news with high accuracy. It helps
+          users verify the truth behind online articles and prevent
+          misinformation.
+        </p>
+      </div>
+
+      <div class="footer-column links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column contact">
+        <h3>Contact Us</h3>
+        <form action="abhishekdev2004@gmail.com">
+          <input type="email" placeholder="Your email" required /><br />
+          <textarea placeholder="Your message" rows="3" required></textarea
+          ><br />
+          <button type="submit">Send</button>
+        </form>
+        <div class="social-icons">
+          <a href="https://github.com/yourusername" target="_blank">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+              alt="GitHub"
+            />
+          </a>
+          <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <img
+              src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg"
+              alt="LinkedIn"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
